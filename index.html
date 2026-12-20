@@ -1,1 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXT MIND">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NEXT MIND</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#2c271b;--gold:#d8b45a;--gold2:#f0d58b;--muted:#9c978a;--text:#f4f0e7;--green:#87b89b;--red:#c77d72}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b2414 0%,#10100e 35%,var(--bg) 70%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit} button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}.subbrand{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.avatar{width:42px;height:42px;border:1px solid #69552b;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:700;background:#17140d}
+h1{font-size:29px;line-height:1.15;margin:0 0 8px;letter-spacing:-.7px} h2{font-size:18px;margin:0 0 14px} h3{font-size:15px;margin:0 0 7px}
+p{color:#c1bcaf;line-height:1.5;margin:6px 0}
+.muted{color:var(--muted);font-size:12px}.gold{color:var(--gold)}
+.hero{border:1px solid #594823;border-radius:22px;padding:20px;background:linear-gradient(135deg,#211b10,#121212 65%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #5b4925;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 18px #b58b1a0a,0 0 0 38px #b58b1a08}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:12px}
+.hero-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:18px}
+.big-number{font-size:34px;font-weight:750;letter-spacing:-1px}.level{font-size:12px;color:var(--gold2);border:1px solid #66532b;border-radius:30px;padding:7px 10px}
+.progress{height:7px;background:#302a1d;border-radius:20px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#9c762b,var(--gold2));border-radius:20px;width:0;transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat,.card{background:linear-gradient(145deg,#191919,#111);border:1px solid #29251d;border-radius:17px;padding:15px}
+.stat strong{display:block;font-size:23px;margin:5px 0;color:var(--text)}.stat small{color:var(--muted);font-size:11px}
+.section{margin-top:26px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.link{background:none;border:0;color:var(--gold);font-size:12px;padding:5px}
+.task{display:flex;gap:12px;align-items:flex-start}.check{appearance:none;flex:none;width:23px;height:23px;border:1px solid #76602e;border-radius:7px;background:#111;margin:0;display:grid;place-items:center}.check:checked{background:var(--gold);border-color:var(--gold)}.check:checked:after{content:"✓";color:#17130a;font-weight:900}
+.task-title{font-weight:650;font-size:14px}.task-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.btn{border:1px solid #79602b;background:linear-gradient(135deg,#d9b75e,#a77b2a);color:#17130a;border-radius:12px;padding:12px 15px;font-weight:750;width:100%;margin-top:12px}
+.btn.secondary{background:#1b1913;color:var(--gold2);border-color:#4b3d20}.btn.ghost{background:transparent;color:var(--gold);border-color:#3c321d}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d0d0df2;border-top:1px solid #29251d;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}
+.tab{border:0;background:none;color:#817d73;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}.tab .ico{font-size:19px}.tab.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}
+.module{display:flex;gap:12px;align-items:center}.module-num{width:39px;height:39px;border-radius:12px;background:#282114;border:1px solid #574522;color:var(--gold);display:grid;place-items:center;font-weight:800;flex:none}.module-info{flex:1}.module-info p{font-size:11px;margin:3px 0 0}.pill{font-size:10px;border:1px solid #4d4127;border-radius:30px;padding:5px 8px;color:var(--gold2)}
+.book{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #29251d}.book:last-child{border:0}.book-cover{width:42px;height:56px;border-radius:5px;background:linear-gradient(145deg,#60491e,#17130b);border:1px solid #8a6c30;display:grid;place-items:center;color:#e5c777;font-size:17px;flex:none}
+textarea,input[type=text]{width:100%;background:#0d0d0d;color:var(--text);border:1px solid #393226;border-radius:12px;padding:12px;outline:none}textarea{min-height:110px;resize:vertical;line-height:1.45}
+.rating{display:flex;gap:7px;flex-wrap:wrap}.rating button{background:#171717;border:1px solid #393226;color:#b8b2a5;border-radius:9px;padding:8px 11px}.rating button.selected{border-color:var(--gold);color:var(--gold);background:#292111}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#625d52;font-size:10px;margin-top:25px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">NEXT MIND</div><div class="subbrand">PERSONAL DEVELOPMENT SYSTEM</div></div><div class="avatar">NM</div></header>
 
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">ТВОЯ ТРАЕКТОРИЯ РАЗВИТИЯ</div>
+    <h1>Мышление.<br><span class="gold">Влияние. Стратегия.</span></h1>
+    <p>Развивай способность понимать людей, ясно аргументировать и принимать взвешенные решения.</p>
+    <div class="hero-row"><div><div class="muted">Общий прогресс</div><div class="big-number" id="overall">0%</div></div><div class="level" id="level">УРОВЕНЬ 01 · НАБЛЮДАТЕЛЬ</div></div>
+    <div class="progress"><span id="overallBar"></span></div>
+  </div>
+  <div class="grid">
+    <div class="stat"><small>Занятий завершено</small><strong id="doneCount">0</strong><small>из 24 недельных блоков</small></div>
+    <div class="stat"><small>Дней в серии</small><strong id="streak">0</strong><small>по отметкам занятий</small></div>
+    <div class="stat"><small>Практика</small><strong id="practiceCount">0</strong><small>выполненных заданий</small></div>
+    <div class="stat"><small>Заметки</small><strong id="noteCount">0</strong><small>сохранено наблюдений</small></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h2>Сегодняшний фокус</h2><span class="pill" id="todayDate"></span></div>
+    <div class="card">
+      <div class="eyebrow">МИКРОУПРАЖНЕНИЕ · 10 МИНУТ</div>
+      <h3>Три гипотезы вместо одного вывода</h3>
+      <p>Вспомни недавний разговор. Запиши три возможные причины поступка собеседника и отдели наблюдаемые факты от догадок.</p>
+      <label class="task" style="margin-top:14px"><input class="check" type="checkbox" id="dailyCheck"><span><span class="task-title">Упражнение выполнено</span><span class="task-desc">Отмечай после реального выполнения.</span></span></label>
+      <button class="btn secondary" onclick="showPage('journal')">Записать наблюдение</button>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h2>Продолжить обучение</h2><button class="link" onclick="showPage('learn')">Все этапы →</button></div>
+    <div class="card module"><div class="module-num">01</div><div class="module-info"><h3>Понимание человеческой психики</h3><p>Недели 1–4 · когнитивные искажения, мотивы, эмоции</p></div><span class="pill">Старт</span></div>
+  </div>
+</section>
+
+<section id="learn" class="page">
+  <div class="eyebrow">ПРОГРАММА · 24 НЕДЕЛИ</div><h1>Путь обучения</h1><p>От понимания мышления к продвинутым переговорам и стратегическому анализу.</p>
+  <div id="modules" class="section"></div>
+</section>
+
+<section id="practice" class="page">
+  <div class="eyebrow">ТРЕНАЖЁР НАВЫКОВ</div><h1>Практика</h1><p>Тренируй навыки на безопасных сценариях. Цель — ясное убеждение без обмана и давления.</p>
+  <div class="section card">
+    <div class="eyebrow">СЦЕНАРИЙ 01</div><h2>«Я подумаю»</h2>
+    <p>Собеседник говорит: «Я подумаю. Сейчас не уверен, что мне это нужно».</p>
+    <h3 style="margin-top:15px">1. Назови три возможные причины сомнения</h3><textarea id="answer1" placeholder="Например: неясна ценность, неподходящий момент, недостаточно доверия..."></textarea>
+    <h3 style="margin-top:15px">2. Какой открытый вопрос ты задашь?</h3><textarea id="answer2" placeholder="Сформулируй вопрос без давления..."></textarea>
+    <h3 style="margin-top:15px">3. Как поможешь принять самостоятельное решение?</h3><textarea id="answer3" placeholder="Опиши следующий шаг..."></textarea>
+    <button class="btn" onclick="saveExercise()">Сохранить ответ и завершить</button>
+    <p class="muted" id="exerciseStatus"></p>
+  </div>
+  <div class="section card">
+    <h2>Самооценка навыков</h2><p class="muted">Оцени себя от 1 до 10. Это ориентир, а не объективный экзамен.</p>
+    <div id="ratings"></div><button class="btn secondary" onclick="saveRatings()">Сохранить оценки</button>
+  </div>
+</section>
+
+<section id="journal" class="page">
+  <div class="eyebrow">ЛИЧНАЯ БАЗА НАБЛЮДЕНИЙ</div><h1>Дневник</h1><p>Фиксируй ситуацию, факты, гипотезы и то, чему научился.</p>
+  <div class="card section">
+    <h3>Ситуация</h3><input id="jSituation" type="text" placeholder="Что произошло?">
+    <h3 style="margin-top:12px">Наблюдаемые факты</h3><textarea id="jFacts" placeholder="Что я действительно видел или слышал?"></textarea>
+    <h3 style="margin-top:12px">Возможные объяснения</h3><textarea id="jHyp" placeholder="Какие есть альтернативные гипотезы?"></textarea>
+    <h3 style="margin-top:12px">Вывод / следующий шаг</h3><textarea id="jLearn" placeholder="Как проверить предположение?"></textarea>
+    <button class="btn" onclick="addNote()">Сохранить запись</button>
+  </div>
+  <div class="section"><div class="section-head"><h2>История наблюдений</h2><span class="muted" id="journalTotal">0 записей</span></div><div id="notesList"></div></div>
+</section>
+
+<section id="progress" class="page">
+  <div class="eyebrow">АНАЛИТИКА РАЗВИТИЯ</div><h1>Мой прогресс</h1><p>Смотри на регулярность, завершённые блоки и качество практики.</p>
+  <div class="grid">
+    <div class="stat"><small>Общий прогресс</small><strong id="pOverall">0%</strong></div>
+    <div class="stat"><small>Практика</small><strong id="pPractice">0</strong></div>
+  </div>
+  <div class="section card"><h2>Этапы обучения</h2><div id="progressModules"></div></div>
+  <div class="section card"><h2>Твои навыки</h2><div id="progressRatings"></div></div>
+  <button class="btn ghost" onclick="resetData()">Сбросить все данные</button>
+  <p class="muted">Данные хранятся локально в браузере на этом устройстве. Очистка данных Safari может удалить прогресс.</p>
+</section>
+<footer>NEXT MIND · Думай глубже. Слушай внимательнее. Решай осознанно.</footer>
+</div>
+<nav class="tabs">
+<button class="tab active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Главная</button>
+<button class="tab" data-page="learn" onclick="showPage('learn')"><span class="ico">▤</span>Обучение</button>
+<button class="tab" data-page="practice" onclick="showPage('practice')"><span class="ico">◎</span>Практика</button>
+<button class="tab" data-page="journal" onclick="showPage('journal')"><span class="ico">✎</span>Дневник</button>
+<button class="tab" data-page="progress" onclick="showPage('progress')"><span class="ico">◫</span>Прогресс</button>
+</nav>
+<script>
+const curriculum=[
+["Понимание человеческой психики","Недели 1–4","Канеман · Грин · Аронсон","Когнитивные искажения, эмоции, мотивация, социальное поведение",["Думай медленно… решай быстро — Даниэль Канеман","Законы человеческой природы — Роберт Грин","Общественное животное — Эллиот Аронсон"]],
+["Искусство убеждения","Недели 5–8","Чалдини · Аристотель · Хайнрихс","Риторика, доверие, аргументация, работа с возражениями",["Психология влияния — Роберт Чалдини","Риторика — Аристотель","Спасибо за спор — Джей Хайнрихс"]],
+["Невербальное поведение","Недели 9–12","Наварро · Экман · Моррис","Мимика, жесты, базовая линия поведения, активное слушание",["Я вижу, о чём вы думаете — Джо Наварро","Психология эмоций — Пол Экман","Люди: язык тела и жестов — Десмонд Моррис"]],
+["Манипуляции и социальная динамика","Недели 13–16","Берн · Грин · Чалдини","Психологические игры, статус, давление, границы",["Игры, в которые играют люди — Эрик Берн","48 законов власти — Роберт Грин","Преубеждение — Роберт Чалдини"]],
+["Переговоры и стратегия","Недели 17–20","Восс · Шеллинг · Фишер и Юри","Теория игр, BATNA, интересы, сценарное планирование",["Никаких компромиссов — Крис Восс","Стратегия конфликта — Томас Шеллинг","Путь к согласию — Роджер Фишер и Уильям Юри"]],
+["Продвинутое влияние","Недели 21–24","О'Киф · Гасс и Сейтер · Дьюк","Теории убеждения, сопротивление влиянию, вероятностное мышление",["Persuasion — Дэниел О'Киф","Persuasion: Social Influence and Compliance Gaining — Гасс и Сейтер","Думай ставками — Энни Дьюк"]]
+];
+const skillNames=["Понимание мотивов","Убедительная аргументация","Активное слушание","Распознавание давления","Точность прогнозов"];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem("nextMindData"))||{done:[],notes:[],ratings:[1,1,1,1,1],exercise:null,days:[]}}catch(e){return {done:[],notes:[],ratings:[1,1,1,1,1],exercise:null,days:[]}}}
+function save(){localStorage.setItem("nextMindData",JSON.stringify(data));render()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id));window.scrollTo(0,0);render()}
+function moduleMarkup(m,i){let count=data.done.filter(x=>Math.floor(x/4)===i).length;return `<div class="card section"><div class="module"><div class="module-num">0${i+1}</div><div class="module-info"><h3>${m[0]}</h3><p>${m[1]} · ${m[2]}</p></div><span class="pill">${count}/4</span></div><p style="font-size:12px;margin:12px 0">${m[3]}</p><div class="progress"><span style="width:${count/4*100}%"></span></div><div style="margin-top:14px">${[0,1,2,3].map(j=>{let n=i*4+j;return `<label class="task" style="padding:8px 0"><input class="check" type="checkbox" ${data.done.includes(n)?"checked":""} onchange="toggleWeek(${n},this.checked)"><span><span class="task-title">Неделя ${n+1}</span><span class="task-desc">${["Изучение ключевых понятий","Разбор примеров и заметки","Практическое упражнение","Повторение и самооценка"][j]}</span></span></label>`}).join("")}</div><div class="muted" style="margin-top:8px">Книги: ${m[4].map(esc).join(" · ")}</div></div>`}
+function toggleWeek(n,on){data.done=data.done.filter(x=>x!==n);if(on)data.done.push(n);save()}
+function addNote(){let s=document.getElementById("jSituation").value.trim(),f=document.getElementById("jFacts").value.trim(),h=document.getElementById("jHyp").value.trim(),l=document.getElementById("jLearn").value.trim();if(!s||!f){alert("Заполни хотя бы ситуацию и наблюдаемые факты.");return}data.notes.unshift({s,f,h,l,date:new Date().toLocaleDateString("ru-RU")});["jSituation","jFacts","jHyp","jLearn"].forEach(id=>document.getElementById(id).value="");save()}
+function saveExercise(){let a=[1,2,3].map(i=>document.getElementById("answer"+i).value.trim());if(a.some(x=>!x)){alert("Ответь на все три вопроса.");return}data.exercise={a,date:new Date().toLocaleDateString("ru-RU")};data.days.push(new Date().toDateString());save();document.getElementById("exerciseStatus").textContent="Ответ сохранён. Хорошая работа — возвращайся к нему после следующего похожего разговора."}
+function saveRatings(){data.ratings=skillNames.map((_,i)=>Number(document.querySelector("#r"+i).value));save();alert("Оценки сохранены.")}
+function resetData(){if(confirm("Удалить весь локальный прогресс и записи? Это действие нельзя отменить.")){localStorage.removeItem("nextMindData");data=load();render()}}
+function render(){
+ let pct=Math.round(data.done.length/24*100),practice=data.exercise?1:0;
+ document.getElementById("overall").textContent=pct+"%";document.getElementById("overallBar").style.width=pct+"%";document.getElementById("doneCount").textContent=data.done.length;document.getElementById("practiceCount").textContent=practice;document.getElementById("noteCount").textContent=data.notes.length;document.getElementById("pOverall").textContent=pct+"%";document.getElementById("pPractice").textContent=practice;
+ document.getElementById("level").textContent=pct<20?"УРОВЕНЬ 01 · НАБЛЮДАТЕЛЬ":pct<45?"УРОВЕНЬ 02 · АНАЛИТИК":pct<70?"УРОВЕНЬ 03 · СТРАТЕГ":pct<100?"УРОВЕНЬ 04 · ПРАКТИК":"УРОВЕНЬ 05 · МАСТЕР";
+ document.getElementById("todayDate").textContent=new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"short"});
+ let daily=document.getElementById("dailyCheck");if(daily){let key="daily-"+new Date().toDateString();daily.checked=localStorage.getItem(key)==="1";daily.onchange=()=>{localStorage.setItem(key,daily.checked?"1":"0");if(daily.checked&&!data.days.includes(new Date().toDateString()))data.days.push(new Date().toDateString());save()}}
+ document.getElementById("streak").textContent=data.days.length;
+ document.getElementById("modules").innerHTML=curriculum.map(moduleMarkup).join("");
+ document.getElementById("progressModules").innerHTML=curriculum.map((m,i)=>{let n=data.done.filter(x=>Math.floor(x/4)===i).length;return `<div style="margin:14px 0"><div class="section-head"><span style="font-size:13px">${m[0]}</span><span class="muted">${n}/4</span></div><div class="progress"><span style="width:${n*25}%"></span></div></div>`}).join("");
+ document.getElementById("ratings").innerHTML=skillNames.map((s,i)=>`<div style="margin:13px 0"><div class="section-head"><span style="font-size:13px">${s}</span><span class="gold" id="rv${i}">${data.ratings[i]}/10</span></div><input id="r${i}" type="range" min="1" max="10" value="${data.ratings[i]}" style="width:100%;accent-color:#d8b45a" oninput="document.getElementById('rv${i}').textContent=this.value+'/10'"></div>`).join("");
+ document.getElementById("progressRatings").innerHTML=skillNames.map((s,i)=>`<div style="margin:12px 0"><div class="section-head"><span style="font-size:12px">${s}</span><span class="muted">${data.ratings[i]}/10</span></div><div class="progress"><span style="width:${data.ratings[i]*10}%"></span></div></div>`).join("");
+ document.getElementById("journalTotal").textContent=data.notes.length+" записей";
+ document.getElementById("notesList").innerHTML=data.notes.length?data.notes.map(n=>`<div class="card" style="margin-bottom:10px"><div class="eyebrow">${esc(n.date)}</div><h3>${esc(n.s)}</h3><p><b>Факты:</b> ${esc(n.f)}</p>${n.h?`<p><b>Гипотезы:</b> ${esc(n.h)}</p>`:""}${n.l?`<p><b>Вывод:</b> ${esc(n.l)}</p>`:""}</div>`).join(""):'<div class="empty">Пока нет записей. Добавь первое наблюдение.</div>';
+ if(data.exercise)document.getElementById("exerciseStatus").textContent="Последний ответ сохранён: "+data.exercise.date;
+}
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
